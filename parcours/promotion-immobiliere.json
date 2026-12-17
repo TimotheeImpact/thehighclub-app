@@ -1,0 +1,81 @@
+{
+  "slug": "promotion-immobiliere",
+  "titre": "La promotion immobilière",
+  "sous_titre": "Du terrain à la remise des clés",
+  "guide": {
+    "nom": "Nexity",
+    "logo": "",
+    "phrase": "Parcours guidé par Nexity"
+  },
+  "badge_final": { "emoji": "🏙️", "nom": "Bâtisseur de ville" },
+  "niveaux": [
+    { "xp": 0, "nom": "Talent" },
+    { "xp": 60, "nom": "Chargé d'opérations" },
+    { "xp": 150, "nom": "Responsable de programmes" },
+    { "xp": 250, "nom": "Directeur de programmes" }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "emoji": "🧭",
+      "titre": "Le métier de promoteur",
+      "badge": "Chef d'orchestre",
+      "etapes": [
+        { "type": "lecon", "texte": "Le promoteur porte un projet immobilier de bout en bout : il trouve le terrain, conçoit le programme avec l'architecte, obtient le permis, finance, fait construire et vend. Il ne pose pas les briques : il orchestre." },
+        { "type": "qcm", "question": "Dans une opération, qui est le maître d'ouvrage ?", "choix": ["Le promoteur", "L'entreprise de gros œuvre", "L'architecte", "Le notaire"], "bonne": 0, "explication": "Le promoteur commande et finance l'ouvrage : c'est lui le maître d'ouvrage. L'architecte est maître d'œuvre." },
+        { "type": "vf", "affirmation": "Le promoteur construit lui-même les bâtiments avec ses propres équipes de chantier.", "vrai": false, "explication": "Il confie les travaux à des entreprises de construction et pilote l'ensemble." },
+        { "type": "paires", "consigne": "Relie chaque acteur à son rôle", "paires": [["Promoteur", "Porte et finance le projet"], ["Architecte", "Conçoit le bâtiment"], ["Entreprise générale", "Réalise les travaux"], ["Notaire", "Signe les ventes"]], "explication": "Chacun son métier : le promoteur fait travailler tout le monde ensemble." }
+      ]
+    },
+    {
+      "id": "m2",
+      "emoji": "📐",
+      "titre": "Du terrain au permis",
+      "badge": "Foncier",
+      "etapes": [
+        { "type": "lecon", "texte": "Tout commence par le foncier. Le promoteur signe une promesse de vente sous conditions (obtenir le permis, le financement...), vérifie ce que le plan local d'urbanisme autorise, puis dépose le permis de construire." },
+        { "type": "qcm", "question": "Quel document dit ce qu'on a le droit de construire sur un terrain ?", "choix": ["Le plan local d'urbanisme (PLU)", "Le cadastre", "Le diagnostic de performance énergétique", "Le règlement de copropriété"], "bonne": 0, "explication": "Le PLU fixe hauteurs, emprise, usages autorisés... Le cadastre ne fait que délimiter les parcelles." },
+        { "type": "vf", "affirmation": "Les voisins disposent de 2 mois à partir de l'affichage du permis sur le terrain pour le contester.", "vrai": true, "explication": "C'est le délai de recours des tiers. Le promoteur attend en général qu'il soit passé pour lancer l'opération." },
+        { "type": "ordre", "consigne": "Remets les étapes dans l'ordre", "elements": ["Repérer un terrain", "Signer une promesse de vente sous conditions", "Déposer le permis de construire", "Purger les recours", "Acheter le terrain"], "explication": "Le promoteur n'achète définitivement le terrain qu'une fois le permis obtenu et devenu définitif." }
+      ]
+    },
+    {
+      "id": "m3",
+      "emoji": "🔑",
+      "titre": "Vendre sur plan : la VEFA",
+      "badge": "Commercial",
+      "etapes": [
+        { "type": "lecon", "texte": "En VEFA (vente en l'état futur d'achèvement), l'acquéreur achète un logement qui n'est pas encore construit. Il paie au fur et à mesure du chantier, selon des étapes fixées par la loi." },
+        { "type": "qcm", "question": "Après la signature du contrat de réservation, de combien de jours de rétractation dispose l'acquéreur ?", "choix": ["10 jours", "3 jours", "30 jours", "Aucun"], "bonne": 0, "explication": "10 jours, comme pour l'achat d'un logement ancien." },
+        { "type": "paires", "consigne": "Relie chaque étape du chantier au montant maximum appelé", "paires": [["Fondations achevées", "35 %"], ["Bâtiment hors d'eau", "70 %"], ["Bâtiment achevé", "95 %"], ["Remise des clés", "100 %"]], "explication": "Ce sont les plafonds légaux des appels de fonds en VEFA (code de la construction et de l'habitation)." },
+        { "type": "vf", "affirmation": "En VEFA, le promoteur doit fournir une garantie financière d'achèvement qui protège l'acquéreur si le chantier s'arrête.", "vrai": true, "explication": "La garantie financière d'achèvement est obligatoire : une banque ou un assureur s'engage à financer la fin des travaux." },
+        { "type": "qcm", "question": "Dans le neuf, les frais de notaire représentent environ...", "choix": ["2 à 3 % du prix", "7 à 8 % du prix", "15 % du prix", "Rien, ils sont offerts"], "bonne": 0, "explication": "Dans le neuf, les droits de mutation sont réduits : 2 à 3 % contre 7 à 8 % dans l'ancien." }
+      ]
+    },
+    {
+      "id": "m4",
+      "emoji": "🏗️",
+      "titre": "Construire et livrer",
+      "badge": "Bâtisseur",
+      "etapes": [
+        { "type": "lecon", "texte": "Avant de lancer les travaux, le promoteur doit souvent avoir déjà vendu une bonne partie des logements : c'est la pré-commercialisation, exigée par les banques pour financer l'opération." },
+        { "type": "vf", "affirmation": "La réglementation environnementale RE2020 s'applique aux permis de logements déposés depuis le 1er janvier 2022.", "vrai": true, "explication": "La RE2020 ajoute l'impact carbone de la construction aux exigences énergétiques." },
+        { "type": "paires", "consigne": "Relie chaque garantie à sa durée", "paires": [["Parfait achèvement", "1 an"], ["Bon fonctionnement", "2 ans"], ["Décennale", "10 ans"]], "explication": "Ces garanties courent à partir de la réception des travaux." },
+        { "type": "qcm", "question": "Quel pourcentage de pré-commercialisation les banques demandent-elles souvent avant de lancer les travaux ?", "choix": ["Environ 40 à 50 %", "100 %", "5 %", "Aucun"], "bonne": 0, "explication": "C'est un ordre de grandeur courant : il prouve que le programme trouve preneurs." }
+      ]
+    },
+    {
+      "id": "m5",
+      "emoji": "🌱",
+      "titre": "Défi : la ville de demain",
+      "badge": "Visionnaire",
+      "etapes": [
+        { "type": "lecon", "texte": "La loi Climat et Résilience de 2021 fixe l'objectif « zéro artificialisation nette » en 2050. Construire la ville sur la ville devient la règle : reconversion de bureaux, friches, surélévations." },
+        { "type": "qcm", "question": "En quelle année la France vise-t-elle le zéro artificialisation nette ?", "choix": ["2050", "2030", "2040", "2100"], "bonne": 0, "explication": "Avec une étape intermédiaire : diviser par deux la consommation d'espaces naturels sur 2021-2031." },
+        { "type": "vf", "affirmation": "La loi SRU impose à certaines communes d'atteindre 20 ou 25 % de logements sociaux.", "vrai": true, "explication": "Les promoteurs intègrent donc souvent des logements sociaux dans leurs programmes." },
+        { "type": "qcm", "question": "Sur une opération classique, quelle est la marge d'un promoteur, en ordre de grandeur ?", "choix": ["Environ 8 à 10 % du chiffre d'affaires", "Environ 50 %", "Environ 1 %", "Environ 30 %"], "bonne": 0, "explication": "La marge reste modeste au regard des risques portés : foncier, recours, chantier, commercialisation." },
+        { "type": "ordre", "consigne": "Toute l'opération, dans l'ordre", "elements": ["Trouver le foncier", "Obtenir le permis", "Pré-commercialiser", "Lancer les travaux", "Livrer les logements"], "explication": "Bravo, vous avez suivi une opération de A à Z !" }
+      ]
+    }
+  ]
+}
