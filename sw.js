@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même sans réseau (les données restent en ligne).
-const VERSION = "thc-beta-1";
-const FICHIERS = ["./", "index.html", "style.css", "config.js", "data.js", "parcours.js", "app.js", "assets/logo.png", "assets/icon-192.png", "parcours/index.json"];
+const VERSION = "thc-beta-2";
+const FICHIERS = ["./", "index.html", "style.css", "config.js", "data.js", "parcours.js", "app.js", "assets/logo.png", "assets/icon-192.png", "parcours/index.json", "parcours/promotion-immobiliere.json", "assets/embleme.png", "confidentialite.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {

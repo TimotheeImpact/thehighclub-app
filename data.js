@@ -9,11 +9,11 @@
     const j = (d, h = 19) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return x.toISOString(); };
     const db = {
       profils: [
-        { id: "u0", prenom: "Camille", nom: "Exemple", titre: "Analyste investissement", entreprise: "Foncière Exemple", ville: "Paris", bio: "Passionnée de bureaux et de reconversion d'actifs.", linkedin: "", centres: ["Bureaux", "Investissement durable"], experiences: [{ poste: "Analyste", entreprise: "Foncière Exemple", debut: "2025", fin: "" }], formations: [{ diplome: "Master 2 Immobilier", ecole: "École Exemple", annee: "2025" }], visible: true },
-        { id: "u1", prenom: "Hugo", nom: "Martin", titre: "Asset manager", entreprise: "Gestionnaire Alpha", ville: "Paris", bio: "Asset management bureaux et logistique.", centres: ["Logistique", "Asset management"], experiences: [], formations: [], visible: true },
-        { id: "u2", prenom: "Inès", nom: "Bernard", titre: "Chargée de développement", entreprise: "Promoteur Beta", ville: "Lyon", bio: "Montage d'opérations résidentielles.", centres: ["Résidentiel", "Urbanisme"], experiences: [], formations: [], visible: true },
-        { id: "u3", prenom: "Louis", nom: "Petit", titre: "Consultant data centers", entreprise: "Cabinet Gamma", ville: "Paris", bio: "Data centers, énergie et IA.", centres: ["Data centers", "Innovation / IA"], experiences: [], formations: [], visible: true },
-        { id: "u4", prenom: "Sarah", nom: "Lefèvre", titre: "Juriste immobilier", entreprise: "Cabinet Delta", ville: "Paris", bio: "Baux commerciaux et VEFA.", centres: ["Juridique"], experiences: [], formations: [], visible: true },
+        { id: "u0", prenom: "Camille", nom: "Exemple", secteur: "Investissement", titre: "Analyste investissement", entreprise: "Foncière Exemple", ville: "Paris", bio: "Passionnée de bureaux et de reconversion d'actifs.", linkedin: "", centres: ["Bureaux", "Investissement durable"], experiences: [{ poste: "Analyste", entreprise: "Foncière Exemple", debut: "2025", fin: "" }], formations: [{ diplome: "Master 2 Immobilier", ecole: "École Exemple", annee: "2025" }], visible: true },
+        { id: "u1", prenom: "Hugo", nom: "Martin", secteur: "Asset management", titre: "Asset manager", entreprise: "Gestionnaire Alpha", ville: "Paris", bio: "Asset management bureaux et logistique.", centres: ["Logistique", "Asset management"], experiences: [], formations: [], visible: true },
+        { id: "u2", prenom: "Inès", nom: "Bernard", secteur: "Promotion et développement", titre: "Chargée de développement", entreprise: "Promoteur Beta", ville: "Lyon", bio: "Montage d'opérations résidentielles.", centres: ["Résidentiel", "Urbanisme"], experiences: [], formations: [], visible: true },
+        { id: "u3", prenom: "Louis", nom: "Petit", secteur: "Conseil et transaction", titre: "Consultant data centers", entreprise: "Cabinet Gamma", ville: "Paris", bio: "Data centers, énergie et IA.", centres: ["Data centers", "Innovation / IA"], experiences: [], formations: [], visible: true },
+        { id: "u4", prenom: "Sarah", nom: "Lefèvre", secteur: "Conseil et transaction", titre: "Juriste immobilier", entreprise: "Cabinet Delta", ville: "Paris", bio: "Baux commerciaux et VEFA.", centres: ["Juridique"], experiences: [], formations: [], visible: true },
       ],
       actus: [
         { id: 1, titre: "Bienvenue sur l'appli The High Club", texte: "Retrouvez ici les événements du club, les offres de nos partenaires et tous les membres. Complétez votre profil pour apparaître dans l'annuaire.", publie_le: j(-1, 9) },
@@ -44,6 +44,8 @@
       async envoyerCode() { return true; },
       async validerOtp(email, token) { if (token.trim().length < 6) throw new Error("Code incorrect"); session = { user: { id: moi, email } }; return session; },
       async deconnexion() { session = null; },
+      async connexionDirecte() { return false; },
+      async supprimerCompte() { session = null; try { Object.keys(localStorage).filter((k) => k.startsWith("thc")).forEach((k) => localStorage.removeItem(k)); } catch (e) {} },
       async role() { return "admin"; },
       moi: () => moi,
       async actus() { return clone(db.actus).sort((a, b) => b.publie_le.localeCompare(a.publie_le)); },
@@ -115,6 +117,23 @@
         moi = d.user.id; ok(await sb.rpc("activer_compte")); return d.session;
       },
       async deconnexion() { await sb.auth.signOut(); moi = null; },
+      // Compte de test (vérification Google Play) : mot de passe = code membre
+      async connexionDirecte(email, code) {
+        const { error } = await sb.auth.signInWithPassword({ email: email.trim().toLowerCase(), password: code.trim().toUpperCase() });
+        if (error) return false;
+        const r = await sb.rpc("activer_compte");
+        if (r.error) { await sb.auth.signOut(); return false; }
+        moi = (await sb.auth.getUser()).data.user.id; return true;
+      },
+      async supprimerCompte() {
+        for (const b of ["photos", "cv"]) {
+          const { data } = await sb.storage.from(b).list(moi, { limit: 100 });
+          if (data && data.length) await sb.storage.from(b).remove(data.map((f) => `${moi}/${f.name}`));
+        }
+        ok(await sb.rpc("supprimer_mon_compte"));
+        await sb.auth.signOut(); moi = null;
+        try { Object.keys(localStorage).filter((k) => k.startsWith("thc")).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+      },
       async role() { return ok(await sb.rpc("mon_role")); },
       moi: () => moi,
       async actus() { return ok(await sb.from("actus").select("*").order("publie_le", { ascending: false }).limit(50)); },

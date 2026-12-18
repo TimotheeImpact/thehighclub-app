@@ -1,80 +1,172 @@
 {
   "slug": "promotion-immobiliere",
   "titre": "La promotion immobilière",
-  "sous_titre": "Du terrain à la remise des clés",
-  "guide": {
-    "nom": "Nexity",
-    "logo": "",
-    "phrase": "Parcours guidé par Nexity"
-  },
+  "sous_titre": "Du foncier à la livraison, côté métier",
+  "guide": { "nom": "Nexity", "phrase": "Parcours guidé par Nexity" },
   "badge_final": { "emoji": "🏙️", "nom": "Bâtisseur de ville" },
   "niveaux": [
-    { "xp": 0, "nom": "Talent" },
-    { "xp": 60, "nom": "Chargé d'opérations" },
-    { "xp": 150, "nom": "Responsable de programmes" },
-    { "xp": 250, "nom": "Directeur de programmes" }
+    { "xp": 0, "nom": "Analyste" },
+    { "xp": 120, "nom": "Chargé d'opérations" },
+    { "xp": 300, "nom": "Responsable de programmes" },
+    { "xp": 520, "nom": "Directeur de programmes" }
+  ],
+  "pistes": [
+    { "id": "fondamentaux", "nom": "Fondamentaux", "description": "Les mécanismes clés d'une opération, pour repartir sur des bases solides." },
+    { "id": "expert", "nom": "Expert", "description": "Bilan promoteur, montages, financement et risques : le niveau d'un chargé d'opérations." }
+  ],
+  "metiers": [
+    { "id": "asset", "nom": "Asset management" },
+    { "id": "invest", "nom": "Investissement" },
+    { "id": "promo", "nom": "Promotion et développement" },
+    { "id": "conseil", "nom": "Conseil et transaction" },
+    { "id": "financement", "nom": "Banque et financement" },
+    { "id": "gestion", "nom": "Property et facility management" },
+    { "id": "autre", "nom": "Étudiant ou autre métier" }
   ],
   "modules": [
     {
-      "id": "m1",
-      "emoji": "🧭",
-      "titre": "Le métier de promoteur",
-      "badge": "Chef d'orchestre",
+      "id": "f1", "piste": "fondamentaux", "emoji": "🧭", "titre": "Le rôle du promoteur", "badge": "Chef d'orchestre", "duree": 4,
       "etapes": [
-        { "type": "lecon", "texte": "Le promoteur porte un projet immobilier de bout en bout : il trouve le terrain, conçoit le programme avec l'architecte, obtient le permis, finance, fait construire et vend. Il ne pose pas les briques : il orchestre." },
-        { "type": "qcm", "question": "Dans une opération, qui est le maître d'ouvrage ?", "choix": ["Le promoteur", "L'entreprise de gros œuvre", "L'architecte", "Le notaire"], "bonne": 0, "explication": "Le promoteur commande et finance l'ouvrage : c'est lui le maître d'ouvrage. L'architecte est maître d'œuvre." },
-        { "type": "vf", "affirmation": "Le promoteur construit lui-même les bâtiments avec ses propres équipes de chantier.", "vrai": false, "explication": "Il confie les travaux à des entreprises de construction et pilote l'ensemble." },
-        { "type": "paires", "consigne": "Relie chaque acteur à son rôle", "paires": [["Promoteur", "Porte et finance le projet"], ["Architecte", "Conçoit le bâtiment"], ["Entreprise générale", "Réalise les travaux"], ["Notaire", "Signe les ventes"]], "explication": "Chacun son métier : le promoteur fait travailler tout le monde ensemble." }
+        { "type": "lecon", "texte": "Le promoteur est le maître d'ouvrage : il porte le risque de l'opération du foncier à la livraison. Il conçoit le programme, obtient les autorisations, finance, fait construire par des entreprises et commercialise." },
+        { "type": "paires", "consigne": "Associez chaque acteur à son rôle", "paires": [["Maître d'ouvrage", "Porte et finance le projet"], ["Maître d'œuvre", "Conçoit et suit le chantier"], ["Bureau de contrôle", "Vérifie la solidité et la sécurité"], ["Notaire", "Authentifie les ventes"]], "explication": "L'architecte est le plus souvent maître d'œuvre ; le promoteur, maître d'ouvrage." },
+        { "type": "qcm", "question": "Quel risque le promoteur porte-t-il principalement ?", "choix": ["Le risque d'opération : foncier, autorisations, coûts et ventes", "Uniquement le risque de chantier", "Le risque locatif sur 10 ans", "Aucun, il est rémunéré à l'honoraire"], "bonne": 0, "explication": "En promotion classique, le promoteur gagne la marge s'il maîtrise tous ces risques. En CPI, c'est différent : on y revient au niveau Expert." },
+        { "type": "vf", "affirmation": "La surface de plancher (SDP) est la surface de référence des autorisations d'urbanisme depuis 2012.", "vrai": true, "explication": "Elle a remplacé la SHON et la SHOB." }
       ]
     },
     {
-      "id": "m2",
-      "emoji": "📐",
-      "titre": "Du terrain au permis",
-      "badge": "Foncier",
+      "id": "f2", "piste": "fondamentaux", "emoji": "📐", "titre": "Du foncier au permis purgé", "badge": "Foncier", "duree": 5,
       "etapes": [
-        { "type": "lecon", "texte": "Tout commence par le foncier. Le promoteur signe une promesse de vente sous conditions (obtenir le permis, le financement...), vérifie ce que le plan local d'urbanisme autorise, puis dépose le permis de construire." },
-        { "type": "qcm", "question": "Quel document dit ce qu'on a le droit de construire sur un terrain ?", "choix": ["Le plan local d'urbanisme (PLU)", "Le cadastre", "Le diagnostic de performance énergétique", "Le règlement de copropriété"], "bonne": 0, "explication": "Le PLU fixe hauteurs, emprise, usages autorisés... Le cadastre ne fait que délimiter les parcelles." },
-        { "type": "vf", "affirmation": "Les voisins disposent de 2 mois à partir de l'affichage du permis sur le terrain pour le contester.", "vrai": true, "explication": "C'est le délai de recours des tiers. Le promoteur attend en général qu'il soit passé pour lancer l'opération." },
-        { "type": "ordre", "consigne": "Remets les étapes dans l'ordre", "elements": ["Repérer un terrain", "Signer une promesse de vente sous conditions", "Déposer le permis de construire", "Purger les recours", "Acheter le terrain"], "explication": "Le promoteur n'achète définitivement le terrain qu'une fois le permis obtenu et devenu définitif." }
+        { "type": "lecon", "texte": "Le promoteur sécurise un terrain par une promesse de vente assortie de conditions suspensives : obtention d'un permis purgé de tout recours, financement, absence de pollution... Il n'achète qu'une fois ces conditions levées." },
+        { "type": "qcm", "question": "Quel document fixe hauteurs, emprise et destinations autorisées sur une parcelle ?", "choix": ["Le PLU (ou PLUi)", "Le cadastre", "Le règlement de copropriété", "Le SCoT seul"], "bonne": 0, "explication": "Le PLU est opposable au permis. Le SCoT fixe un cadre plus large que le PLU doit respecter." },
+        { "type": "vf", "affirmation": "Les tiers ont 2 mois à compter de l'affichage du permis sur le terrain pour former un recours.", "vrai": true, "explication": "Un permis « purgé » est un permis dont ce délai est passé sans recours, ni retrait de l'administration." },
+        { "type": "qcm", "question": "Délai d'instruction de droit commun d'un permis de construire pour un immeuble collectif ?", "choix": ["3 mois", "1 mois", "6 mois", "12 mois"], "bonne": 0, "explication": "3 mois en principe, 2 mois pour une maison individuelle, avec des majorations possibles (ABF, ERP...)." },
+        { "type": "ordre", "consigne": "Remettez les étapes dans l'ordre", "elements": ["Étude de capacité du terrain", "Promesse de vente sous conditions suspensives", "Dépôt du permis de construire", "Purge des recours", "Acte d'acquisition du terrain"], "explication": "L'achat définitif n'intervient qu'après la levée des conditions suspensives." }
       ]
     },
     {
-      "id": "m3",
-      "emoji": "🔑",
-      "titre": "Vendre sur plan : la VEFA",
-      "badge": "Commercial",
+      "id": "f3", "piste": "fondamentaux", "emoji": "🔑", "titre": "Vendre sur plan : la VEFA", "badge": "Commercial", "duree": 5,
       "etapes": [
-        { "type": "lecon", "texte": "En VEFA (vente en l'état futur d'achèvement), l'acquéreur achète un logement qui n'est pas encore construit. Il paie au fur et à mesure du chantier, selon des étapes fixées par la loi." },
-        { "type": "qcm", "question": "Après la signature du contrat de réservation, de combien de jours de rétractation dispose l'acquéreur ?", "choix": ["10 jours", "3 jours", "30 jours", "Aucun"], "bonne": 0, "explication": "10 jours, comme pour l'achat d'un logement ancien." },
-        { "type": "paires", "consigne": "Relie chaque étape du chantier au montant maximum appelé", "paires": [["Fondations achevées", "35 %"], ["Bâtiment hors d'eau", "70 %"], ["Bâtiment achevé", "95 %"], ["Remise des clés", "100 %"]], "explication": "Ce sont les plafonds légaux des appels de fonds en VEFA (code de la construction et de l'habitation)." },
-        { "type": "vf", "affirmation": "En VEFA, le promoteur doit fournir une garantie financière d'achèvement qui protège l'acquéreur si le chantier s'arrête.", "vrai": true, "explication": "La garantie financière d'achèvement est obligatoire : une banque ou un assureur s'engage à financer la fin des travaux." },
-        { "type": "qcm", "question": "Dans le neuf, les frais de notaire représentent environ...", "choix": ["2 à 3 % du prix", "7 à 8 % du prix", "15 % du prix", "Rien, ils sont offerts"], "bonne": 0, "explication": "Dans le neuf, les droits de mutation sont réduits : 2 à 3 % contre 7 à 8 % dans l'ancien." }
+        { "type": "lecon", "texte": "En VEFA, l'acquéreur devient propriétaire du sol tout de suite et des constructions au fur et à mesure. Il paie par appels de fonds, plafonnés par la loi selon l'avancement du chantier." },
+        { "type": "paires", "consigne": "Associez chaque stade au plafond cumulé d'appels de fonds", "paires": [["Fondations achevées", "35 %"], ["Mise hors d'eau", "70 %"], ["Achèvement de l'immeuble", "95 %"], ["Remise des clés", "100 %"]], "explication": "Plafonds de l'article R261-14 du code de la construction et de l'habitation." },
+        { "type": "qcm", "question": "Délai de rétractation de l'acquéreur particulier après le contrat de réservation ?", "choix": ["10 jours", "7 jours", "14 jours", "30 jours"], "bonne": 0, "explication": "10 jours à compter de la notification du contrat (code de la construction et de l'habitation)." },
+        { "type": "vf", "affirmation": "La garantie financière d'achèvement protège l'acquéreur si le promoteur ne peut pas terminer le chantier.", "vrai": true, "explication": "Une banque ou un assureur s'engage à financer l'achèvement de l'immeuble." },
+        { "type": "qcm", "question": "Dans le neuf, les frais de notaire représentent environ :", "choix": ["2 à 3 % du prix", "7 à 8 % du prix", "10 % du prix", "0 %"], "bonne": 0, "explication": "Les droits de mutation sont réduits dans le neuf : le prix TTC inclut déjà la TVA." }
       ]
     },
     {
-      "id": "m4",
-      "emoji": "🏗️",
-      "titre": "Construire et livrer",
-      "badge": "Bâtisseur",
+      "id": "f4", "piste": "fondamentaux", "emoji": "🏗️", "titre": "Construire et livrer", "badge": "Bâtisseur", "duree": 4,
       "etapes": [
-        { "type": "lecon", "texte": "Avant de lancer les travaux, le promoteur doit souvent avoir déjà vendu une bonne partie des logements : c'est la pré-commercialisation, exigée par les banques pour financer l'opération." },
-        { "type": "vf", "affirmation": "La réglementation environnementale RE2020 s'applique aux permis de logements déposés depuis le 1er janvier 2022.", "vrai": true, "explication": "La RE2020 ajoute l'impact carbone de la construction aux exigences énergétiques." },
-        { "type": "paires", "consigne": "Relie chaque garantie à sa durée", "paires": [["Parfait achèvement", "1 an"], ["Bon fonctionnement", "2 ans"], ["Décennale", "10 ans"]], "explication": "Ces garanties courent à partir de la réception des travaux." },
-        { "type": "qcm", "question": "Quel pourcentage de pré-commercialisation les banques demandent-elles souvent avant de lancer les travaux ?", "choix": ["Environ 40 à 50 %", "100 %", "5 %", "Aucun"], "bonne": 0, "explication": "C'est un ordre de grandeur courant : il prouve que le programme trouve preneurs." }
+        { "type": "lecon", "texte": "Avant de lancer les travaux, le promoteur doit généralement justifier d'un bon niveau de pré-commercialisation : c'est souvent la condition posée par la banque pour débloquer le crédit." },
+        { "type": "paires", "consigne": "Associez chaque garantie à sa durée", "paires": [["Parfait achèvement", "1 an"], ["Bon fonctionnement", "2 ans"], ["Décennale", "10 ans"]], "explication": "Elles courent toutes à partir de la réception des travaux." },
+        { "type": "vf", "affirmation": "L'assurance dommages-ouvrage est obligatoire pour le maître d'ouvrage.", "vrai": true, "explication": "Elle préfinance les réparations relevant de la décennale, sans attendre de recherche de responsabilités." },
+        { "type": "qcm", "question": "Quels indicateurs la RE2020 ajoute-t-elle à l'énergie ?", "choix": ["L'impact carbone de la construction et de l'énergie", "Le prix de vente au m²", "Le taux de logements sociaux", "La surface des espaces verts"], "bonne": 0, "explication": "Ic construction et Ic énergie, en plus du Bbio et du Cep." }
       ]
     },
     {
-      "id": "m5",
-      "emoji": "🌱",
-      "titre": "Défi : la ville de demain",
-      "badge": "Visionnaire",
+      "id": "f5", "piste": "fondamentaux", "emoji": "🌱", "titre": "La ville de demain", "badge": "Visionnaire", "duree": 4,
       "etapes": [
-        { "type": "lecon", "texte": "La loi Climat et Résilience de 2021 fixe l'objectif « zéro artificialisation nette » en 2050. Construire la ville sur la ville devient la règle : reconversion de bureaux, friches, surélévations." },
-        { "type": "qcm", "question": "En quelle année la France vise-t-elle le zéro artificialisation nette ?", "choix": ["2050", "2030", "2040", "2100"], "bonne": 0, "explication": "Avec une étape intermédiaire : diviser par deux la consommation d'espaces naturels sur 2021-2031." },
-        { "type": "vf", "affirmation": "La loi SRU impose à certaines communes d'atteindre 20 ou 25 % de logements sociaux.", "vrai": true, "explication": "Les promoteurs intègrent donc souvent des logements sociaux dans leurs programmes." },
-        { "type": "qcm", "question": "Sur une opération classique, quelle est la marge d'un promoteur, en ordre de grandeur ?", "choix": ["Environ 8 à 10 % du chiffre d'affaires", "Environ 50 %", "Environ 1 %", "Environ 30 %"], "bonne": 0, "explication": "La marge reste modeste au regard des risques portés : foncier, recours, chantier, commercialisation." },
-        { "type": "ordre", "consigne": "Toute l'opération, dans l'ordre", "elements": ["Trouver le foncier", "Obtenir le permis", "Pré-commercialiser", "Lancer les travaux", "Livrer les logements"], "explication": "Bravo, vous avez suivi une opération de A à Z !" }
+        { "type": "lecon", "texte": "La loi Climat et Résilience (2021) vise le zéro artificialisation nette en 2050. Construire la ville sur la ville devient la règle : friches, surélévations, transformation de bureaux." },
+        { "type": "qcm", "question": "Objectif intermédiaire du ZAN sur 2021-2031 ?", "choix": ["Diviser par deux la consommation d'espaces", "Zéro construction neuve", "Réduire de 10 %", "Aucun objectif chiffré"], "bonne": 0, "explication": "Par rapport à la décennie 2011-2021." },
+        { "type": "vf", "affirmation": "La loi SRU impose à certaines communes 20 ou 25 % de logements sociaux.", "vrai": true, "explication": "D'où la part de logements sociaux intégrée dans de nombreux programmes." },
+        { "type": "ordre", "consigne": "Une opération de A à Z", "elements": ["Sécuriser le foncier", "Obtenir le permis", "Pré-commercialiser", "Lancer les travaux", "Livrer"], "explication": "Vous avez les bases : passez au niveau Expert !" }
+      ]
+    },
+
+    {
+      "id": "e1", "piste": "expert", "emoji": "🧮", "titre": "Le bilan promoteur", "badge": "Compte à rebours", "duree": 6,
+      "etapes": [
+        { "type": "lecon", "texte": "Le promoteur raisonne à rebours : chiffre d'affaires prévisionnel, moins les coûts (travaux, honoraires, frais financiers, commercialisation), moins la marge visée. Ce qui reste est la charge foncière qu'il peut payer." },
+        { "type": "qcm", "question": "CA prévisionnel : 20 M€ HT. Coûts hors foncier : 13 M€. Marge visée : 10 % du CA. Charge foncière maximale ?", "choix": ["5 M€", "7 M€", "3 M€", "2 M€"], "bonne": 0, "explication": "20 − 13 − 2 (10 % de 20) = 5 M€." },
+        { "type": "paires", "consigne": "Associez chaque poste du prix de revient à son contenu", "paires": [["Charge foncière", "Terrain et frais d'acquisition"], ["Coût travaux", "Marchés des entreprises"], ["Honoraires", "Architecte, bureaux d'études, AMO"], ["Frais financiers", "Intérêts du crédit promoteur"]], "explication": "Prix de revient + marge = chiffre d'affaires." },
+        { "type": "vf", "affirmation": "La charge foncière se compare entre opérations en euros par m² de surface de plancher.", "vrai": true, "explication": "C'est l'indicateur utilisé pour comparer des terrains de tailles différentes." },
+        { "type": "ordre", "consigne": "Le compte à rebours, dans l'ordre", "elements": ["Estimer le chiffre d'affaires", "Déduire la marge visée", "Déduire les coûts de construction et honoraires", "Obtenir la charge foncière admissible"], "explication": "Si le vendeur demande plus, l'opération ne passe pas... ou la marge baisse." }
+      ]
+    },
+    {
+      "id": "e2", "piste": "expert", "emoji": "🧩", "titre": "Les montages", "badge": "Monteur", "duree": 5,
+      "etapes": [
+        { "type": "paires", "consigne": "Associez chaque montage à sa définition", "paires": [["VEFA en bloc", "Vente de tout ou partie d'un programme à un investisseur"], ["CPI", "Le promoteur construit pour un client propriétaire du terrain"], ["BEFA", "Bail signé avant la construction de l'immeuble"], ["VEFA au détail", "Vente lot par lot aux particuliers"]], "explication": "Le choix du montage répartit les risques entre promoteur, investisseur et utilisateur." },
+        { "type": "qcm", "question": "Dans un contrat de promotion immobilière (CPI), le promoteur s'engage surtout sur :", "choix": ["Un prix convenu et un délai, pour le compte du maître d'ouvrage", "La revente des lots aux particuliers", "La gestion locative pendant 10 ans", "Le financement du terrain"], "bonne": 0, "explication": "Le CPI (article 1831-1 du code civil) fait du promoteur un mandataire tenu d'une obligation de résultat." },
+        { "type": "qcm", "question": "Un bailleur social veut acquérir 30 logements d'un programme. Montage le plus courant ?", "choix": ["VEFA en bloc", "BEFA", "Vente à terme", "Crédit-bail"], "bonne": 0, "explication": "La VEFA aux bailleurs sociaux sécurise aussi la pré-commercialisation." },
+        { "type": "vf", "affirmation": "En bureaux, un BEFA signé avec un utilisateur facilite la vente de l'immeuble à un investisseur.", "vrai": true, "explication": "Un immeuble pré-loué réduit le risque locatif : c'est un actif « core » dès la livraison." }
+      ]
+    },
+    {
+      "id": "e3", "piste": "expert", "emoji": "🏦", "titre": "Financer l'opération", "badge": "Financier", "duree": 5,
+      "etapes": [
+        { "type": "lecon", "texte": "Une opération se finance par trois sources : les fonds propres du promoteur, le crédit promoteur et les appels de fonds des acquéreurs. Plus la pré-commercialisation est forte, plus les acquéreurs financent le chantier." },
+        { "type": "qcm", "question": "Pourquoi la banque exige-t-elle un seuil de pré-commercialisation ?", "choix": ["Pour réduire le risque de mévente et sécuriser son remboursement", "Pour fixer le prix de vente", "C'est une obligation légale pour tout permis", "Pour calculer la TVA"], "bonne": 0, "explication": "Les ventes signées assurent les encaissements futurs." },
+        { "type": "vf", "affirmation": "Depuis 2015, seule la garantie financière d'achèvement extrinsèque, donnée par une banque ou un assureur, est admise en VEFA.", "vrai": true, "explication": "La garantie intrinsèque, fondée sur la solidité de l'opération elle-même, a été supprimée." },
+        { "type": "qcm", "question": "Dépôt de garantie maximal à la réservation si la vente doit être signée dans l'année ?", "choix": ["5 % du prix", "2 % du prix", "10 % du prix", "Aucun plafond"], "bonne": 0, "explication": "5 % si la vente intervient dans l'année, 2 % entre un et deux ans, rien au-delà." },
+        { "type": "qcm", "question": "Que mesure le ratio LTC (loan to cost) ?", "choix": ["La dette rapportée au coût total de l'opération", "Le loyer rapporté au prix", "La marge rapportée au CA", "Les ventes rapportées au stock"], "bonne": 0, "explication": "Un indicateur clé pour les prêteurs en promotion." }
+      ]
+    },
+    {
+      "id": "e4", "piste": "expert", "emoji": "⚖️", "titre": "Risques et recours", "badge": "Juriste", "duree": 5,
+      "etapes": [
+        { "type": "lecon", "texte": "Un recours contre le permis peut geler une opération pendant des mois. Le droit encadre ces recours, et le promoteur anticipe : concertation avec les riverains, permis solide, conditions suspensives." },
+        { "type": "qcm", "question": "Sous quel délai l'auteur d'un recours doit-il le notifier au maire et au bénéficiaire du permis ?", "choix": ["15 jours francs", "2 mois", "48 heures", "Aucune notification n'est requise"], "bonne": 0, "explication": "Article R600-1 du code de l'urbanisme : à défaut, le recours est irrecevable." },
+        { "type": "vf", "affirmation": "L'acquéreur en VEFA peut signaler des vices apparents jusqu'à un mois après la prise de possession.", "vrai": true, "explication": "Article 1642-1 du code civil." },
+        { "type": "ordre", "consigne": "De la fin du chantier aux garanties", "elements": ["Réception des travaux entre promoteur et entreprises", "Livraison et remise des clés à l'acquéreur", "Levée des réserves", "Fin de la garantie de parfait achèvement"], "explication": "La garantie de parfait achèvement court un an à compter de la réception." }
+      ]
+    },
+    {
+      "id": "e5", "piste": "expert", "emoji": "♻️", "titre": "Nouveaux modèles", "badge": "Pionnier", "duree": 5,
+      "etapes": [
+        { "type": "lecon", "texte": "Sobriété foncière, carbone et accessibilité financière transforment le métier : réversibilité des bâtiments, transformation de bureaux en logements, dissociation du foncier et du bâti." },
+        { "type": "qcm", "question": "Quel dispositif dissocie le foncier du bâti pour rendre l'accession plus abordable ?", "choix": ["Le bail réel solidaire (BRS)", "La VEFA en bloc", "Le BEFA", "Le CPI"], "bonne": 0, "explication": "Un organisme de foncier solidaire garde le terrain ; le ménage achète les murs." },
+        { "type": "vf", "affirmation": "La RE2020 durcit ses seuils carbone par paliers : 2025, 2028 puis 2031.", "vrai": true, "explication": "D'où la montée du bois, des bétons bas carbone et du réemploi." },
+        { "type": "qcm", "question": "Quel est le principal frein technique à la transformation de bureaux en logements ?", "choix": ["La profondeur des plateaux et l'accès à la lumière naturelle", "La couleur des façades", "Le nombre d'ascenseurs uniquement", "Il n'y en a aucun"], "bonne": 0, "explication": "Des plateaux trop profonds rendent difficile l'éclairage naturel de chaque pièce de vie." }
+      ]
+    },
+
+    {
+      "id": "m-asset", "piste": "toutes", "metiers": ["asset"], "emoji": "📊", "titre": "Acheter du neuf en investisseur", "badge": "Asset manager", "duree": 5,
+      "etapes": [
+        { "type": "lecon", "texte": "Pour un asset manager, la promotion est une source d'actifs neufs : VEFA en bloc de logements, immeubles de bureaux pré-loués en BEFA. Le neuf répond aussi aux exigences ESG des fonds." },
+        { "type": "qcm", "question": "Un immeuble est acheté 10 M€ et loué 500 000 € par an. Rendement brut ?", "choix": ["5 %", "2 %", "20 %", "0,5 %"], "bonne": 0, "explication": "Loyer annuel / prix = 0,5 / 10 = 5 %." },
+        { "type": "vf", "affirmation": "Les logements locatifs intermédiaires acquis par des investisseurs institutionnels peuvent bénéficier d'une TVA à 10 %.", "vrai": true, "explication": "C'est l'un des leviers du logement intermédiaire (LLI)." },
+        { "type": "qcm", "question": "Le décret tertiaire impose aux bâtiments tertiaires de plus de 1 000 m² une baisse de consommation d'énergie de :", "choix": ["−40 % en 2030, −50 % en 2040, −60 % en 2050", "−10 % en 2030", "−100 % en 2050", "Aucun objectif chiffré"], "bonne": 0, "explication": "Par rapport à une année de référence, au plus tôt 2010." }
+      ]
+    },
+    {
+      "id": "m-invest", "piste": "toutes", "metiers": ["invest"], "emoji": "💼", "titre": "Lire une opération en investisseur", "badge": "Investisseur", "duree": 4,
+      "etapes": [
+        { "type": "paires", "consigne": "Associez chaque mode d'acquisition à son principe", "paires": [["Forward funding", "L'investisseur paie au fur et à mesure du chantier"], ["Forward purchase", "L'investisseur paie à la livraison"], ["Acquisition d'actif existant", "Achat d'un immeuble déjà livré"]], "explication": "Le forward funding expose davantage l'investisseur au risque de chantier, contre un meilleur prix." },
+        { "type": "qcm", "question": "Un fonds « article 9 » au sens du règlement SFDR est un fonds qui :", "choix": ["A un objectif d'investissement durable", "Promeut seulement des caractéristiques environnementales", "N'a aucune contrainte ESG", "Investit uniquement en logement social"], "bonne": 0, "explication": "L'article 8 promeut des caractéristiques ESG ; l'article 9 vise un objectif durable." },
+        { "type": "vf", "affirmation": "Un immeuble livré avec un locataire en place est généralement moins risqué qu'un immeuble livré vide.", "vrai": true, "explication": "Le risque locatif est levé : c'est la logique du BEFA." }
+      ]
+    },
+    {
+      "id": "m-promo", "piste": "toutes", "metiers": ["promo"], "emoji": "🗺️", "titre": "Monter un dossier foncier", "badge": "Développeur", "duree": 4,
+      "etapes": [
+        { "type": "paires", "consigne": "Associez chaque avant-contrat à son principe", "paires": [["Promesse unilatérale", "Seul le vendeur s'engage, contre une indemnité d'immobilisation"], ["Compromis de vente", "Vendeur et acquéreur s'engagent tous les deux"]], "explication": "En promotion, la promesse unilatérale sous conditions suspensives est très courante." },
+        { "type": "qcm", "question": "Montant habituel de l'indemnité d'immobilisation dans une promesse unilatérale ?", "choix": ["Environ 10 % du prix", "50 % du prix", "1 € symbolique, toujours", "100 % du prix"], "bonne": 0, "explication": "C'est l'usage : le montant reste négociable." },
+        { "type": "qcm", "question": "Quelle condition suspensive protège le promoteur contre un recours de voisins ?", "choix": ["L'obtention d'un permis purgé de tout recours", "Le financement de l'acquéreur final", "La signature du règlement de copropriété", "La réception des travaux"], "bonne": 0, "explication": "Sans permis purgé, pas d'achat du terrain." }
+      ]
+    },
+    {
+      "id": "m-conseil", "piste": "toutes", "metiers": ["conseil"], "emoji": "🤝", "titre": "Commercialiser un programme", "badge": "Négociateur", "duree": 4,
+      "etapes": [
+        { "type": "lecon", "texte": "En résidentiel, la commercialisation démarre souvent avant le permis purgé, par des réservations. En tertiaire, les conseils cherchent des utilisateurs pour signer un BEFA avant ou pendant le chantier." },
+        { "type": "qcm", "question": "En VEFA, combien de temps avant la signature le notaire doit-il notifier le projet d'acte à l'acquéreur ?", "choix": ["Au moins un mois", "48 heures", "Une semaine", "Aucun délai"], "bonne": 0, "explication": "Le projet d'acte est notifié un mois au moins avant la date de signature." },
+        { "type": "vf", "affirmation": "Un contrat de réservation VEFA engage définitivement l'acquéreur dès sa signature.", "vrai": false, "explication": "Il dispose de 10 jours de rétractation, et la vente se signe plus tard chez le notaire." }
+      ]
+    },
+    {
+      "id": "m-financement", "piste": "toutes", "metiers": ["financement"], "emoji": "📈", "titre": "Le regard du prêteur", "badge": "Banquier", "duree": 4,
+      "etapes": [
+        { "type": "lecon", "texte": "Le prêteur analyse le bilan promoteur, la pré-commercialisation, les fonds propres engagés et la solidité du promoteur. Il délivre souvent aussi la garantie financière d'achèvement." },
+        { "type": "qcm", "question": "Quel élément rassure le plus une banque avant de débloquer un crédit promoteur ?", "choix": ["Un taux de pré-commercialisation élevé et un permis purgé", "Une plaquette commerciale soignée", "Un terrain non encore acheté", "Un chantier déjà livré"], "bonne": 0, "explication": "Ventes signées et sécurité juridique limitent le risque de perte." },
+        { "type": "vf", "affirmation": "Les appels de fonds des acquéreurs en VEFA viennent réduire le besoin de crédit promoteur.", "vrai": true, "explication": "Ils financent le chantier au fil de son avancement." }
+      ]
+    },
+    {
+      "id": "m-gestion", "piste": "toutes", "metiers": ["gestion"], "emoji": "🛠️", "titre": "Prendre en main un immeuble neuf", "badge": "Gestionnaire", "duree": 4,
+      "etapes": [
+        { "type": "lecon", "texte": "À la livraison, le gestionnaire hérite de l'immeuble : réserves à lever, garanties en cours, contrats de maintenance, mise en place de la copropriété." },
+        { "type": "vf", "affirmation": "Avant les premières ventes, le promoteur établit le règlement de copropriété et l'état descriptif de division.", "vrai": true, "explication": "Ils définissent les lots, les parties communes et la répartition des charges." },
+        { "type": "qcm", "question": "Un désordre grave compromet la solidité de l'ouvrage 3 ans après la réception. Quelle assurance mobiliser en premier ?", "choix": ["La dommages-ouvrage", "La garantie de parfait achèvement", "L'assurance habitation du locataire", "Aucune"], "bonne": 0, "explication": "Elle préfinance les réparations relevant de la décennale." }
       ]
     }
   ]
